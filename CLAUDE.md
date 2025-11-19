@@ -76,6 +76,26 @@ npm run db:generate -w server
 npm run db:studio -w server
 ```
 
+### Docker Deployment
+```bash
+# Build and run with Docker Compose
+docker-compose up -d
+
+# View logs
+docker-compose logs -f reserveme
+
+# Stop
+docker-compose down
+
+# Build Docker image manually
+docker build -t reserveme .
+
+# Run container
+docker run -d -p 3000:3000 -e JWT_SECRET=your-secret -v reserveme-data:/app/server/data reserveme
+```
+
+See [docs/DOCKER.md](./docs/DOCKER.md) for comprehensive Docker deployment documentation.
+
 ## Architecture
 
 ### Monorepo Structure

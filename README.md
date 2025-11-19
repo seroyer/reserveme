@@ -63,6 +63,45 @@ The application will be available at:
 - Frontend: http://localhost:5173
 - Backend API: http://localhost:3000
 
+## Docker Deployment
+
+### Using Docker Compose (Recommended)
+
+1. Configure environment variables:
+```bash
+cp .env.docker .env
+# Edit .env and set JWT_SECRET to a strong random string
+```
+
+2. Build and run:
+```bash
+docker-compose up -d
+```
+
+The application will be available at http://localhost:3000
+
+See [docs/DOCKER.md](./docs/DOCKER.md) for detailed Docker deployment documentation including:
+- Production deployment
+- Data persistence and backups
+- Reverse proxy configuration
+- Environment variables
+- Troubleshooting
+
+### Using Docker directly
+
+```bash
+# Build
+docker build -t reserveme .
+
+# Run
+docker run -d \
+  -p 3000:3000 \
+  -e JWT_SECRET=your-secret-key \
+  -v reserveme-data:/app/server/data \
+  --name reserveme \
+  reserveme
+```
+
 ## Usage
 
 ### First Time Setup

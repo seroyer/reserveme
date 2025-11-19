@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  reserveme:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - JWT_SECRET=${JWT_SECRET:-change-this-secret-in-production}
+      - DATABASE_URL=file:/app/server/data/prod.db
+      # Optional email configuration
+      - SMTP_HOST=${SMTP_HOST:-}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USER=${SMTP_USER:-}
+      - SMTP_PASSWORD=${SMTP_PASSWORD:-}
+      - EMAIL_FROM=${EMAIL_FROM:-noreply@reserveme.com}
+    volumes:
+      # Persist database
+      - reserveme-data:/app/server/data
+    restart: unless-stopped
+
+volumes:
+  reserveme-data:
